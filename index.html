@@ -252,7 +252,7 @@
     }
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 1.5px;
       background: var(--border);
     }
@@ -486,10 +486,14 @@
     }
 
     /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 768px) {
       nav { padding: 1rem 1.5rem; }
       .nav-links { display: none; }
       #hero, #projetos, #sobre, #contato { padding-left: 6vw; padding-right: 6vw; }
+      .projects-grid { grid-template-columns: 1fr; }
       .about-grid { grid-template-columns: 1fr; gap: 3rem; }
       .hero-stats { gap: 2rem; }
       footer { flex-direction: column; gap: 0.5rem; text-align: center; }
@@ -527,7 +531,7 @@
     </div>
     <div class="hero-stats">
       <div class="stat-item">
-        <span class="stat-num">8+</span>
+        <span class="stat-num">9+</span>
         <span class="stat-label">Projetos entregues</span>
       </div>
       <div class="stat-item">
@@ -569,11 +573,12 @@
           <line x1="12" x2="12" y1="20" y2="4"/>
           <line x1="6" x2="6" y1="20" y2="14"/>
         </svg>
-        <div class="project-title">Observabilidade com Grafana</div>
+        <div class="project-title">Observabilidade com Grafana e Zabbix</div>
         <div class="project-desc">Deploy e configuração do Grafana para monitoramento completo do ambiente, criando dashboards customizados com métricas em tempo real, alertas e visibilidade total da infraestrutura.</div>
         <div class="project-tags">
           <span class="tag">Grafana</span>
           <span class="tag">Observabilidade</span>
+          <span class="tag">Zabbix</span>
           <span class="tag">Monitoramento</span>
         </div>
       </div>
@@ -615,11 +620,13 @@
           <path d="m3.3 7 8.7 5 8.7-5"/>
         </svg>
         <div class="project-title">Sistema Contador de Pallets com Relatório Automático</div>
-        <div class="project-desc">Desenvolvimento e implantação de sistema de contagem de pallets com disparo automático de e-mail ao final do dia, contendo todas as métricas de produção e performance da operação.</div>
+        <div class="project-desc">Desenvolvimento e implantação de sistema de contagem de pallets utilizando leitores de código de barras com disparo automático de e-mail ao final do dia, contendo todas as métricas de produção e performance da operação.</div>
         <div class="project-tags">
           <span class="tag">C#</span>
+          <span class="tag">Windows Forms</span>
           <span class="tag">Python</span>
           <span class="tag">SMTP</span>
+          <span class="tag">MariaDB</span>
         </div>
       </div>
 
@@ -631,12 +638,14 @@
           <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>
         </svg>
         <div class="project-title">Contador de Produção + OEE via IoT Wi-Fi</div>
-        <div class="project-desc">Sistema IoT para contagem de copos e cálculo de métricas OEE usando dispositivos conectados via Wi-Fi, com dashboard de produção em tempo real.</div>
+        <div class="project-desc">Sistema IoT para contagem de copos e cálculo de métricas OEE usando dispositivos Novus Digirail e sensores PNP conectados via Wi-Fi, com dashboard de produção em tempo real.</div>
         <div class="project-tags">
           <span class="tag">Node.js</span>
           <span class="tag">Novus Digirail</span>
           <span class="tag">OEE</span>
           <span class="tag">Wi-Fi</span>
+          <span class="tag">InfluxDB</span>
+          <span class="tag">Protocolo MQTT</span>
         </div>
       </div>
 
@@ -664,11 +673,29 @@
           <polyline points="16 17 22 17 22 11"/>
         </svg>
         <div class="project-title">FinOps — Otimização de Rede Interna na Azure</div>
-        <div class="project-desc">Análise e reestruturação da rede interna corporativa na Azure com foco em FinOps, identificando desperdícios, otimizando recursos e reduzindo custos operacionais na nuvem.</div>
+        <div class="project-desc">Análise e reestruturação da rede interna corporativa na Azure com foco em FinOps, identificando desperdícios, otimizando recursos e reduzindo custos operacionais de ce na nuvem.</div>
         <div class="project-tags">
           <span class="tag">Azure</span>
           <span class="tag">FinOps</span>
           <span class="tag">Cost Optimization</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-number">09</div>
+        <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+          <path d="M12 18h.01"/>
+          <path d="M8 6h8M8 10h8M8 14h4"/>
+        </svg>
+        <div class="project-title">Aplicativo Mobile Monitor de Entregas</div>
+        <div class="project-desc">Aplicativo mobile desenvolvido com FlutterFlow e backend em Node.js, integrado ao ERP Protheus para rastreamento e controle em tempo real do status de entregas dos motoristas.</div>
+        <div class="project-tags">
+          <span class="tag">FlutterFlow</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">ERP Protheus</span>
+          <span class="tag">Mobile</span>
+          <span class="tag">REST API</span>
         </div>
       </div>
 
@@ -740,7 +767,7 @@
       <span class="section-label">// 03 — contato</span>
     </div>
     <div class="contact-big reveal">
-      Onde me <span class="highlight">encontrar?</span><br/>
+      Onde me <span class="highlight">encontrar</span><br/>
     </div>
     <p class="contact-sub reveal">Aberto a projetos e conversas sobre automação, cloud e DevOps.</p>
     <div class="contact-links reveal">
